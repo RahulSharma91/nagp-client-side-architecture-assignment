@@ -1,0 +1,273 @@
+// NAGP Insure — Acko Theme — Policy MFE
+$primary:       #1A0533;
+$accent:        #7C3AED;
+$accent-hover:  #6D28D9;
+$accent-light:  #EDE9FE;
+$accent-soft:   #C4B5FD;
+$surface:       #F8F7FF;
+$surface-2:     #F3F0FF;
+$text:          #1A0533;
+$text-muted:    #6B7280;
+$success:       #059669;
+$warning:       #D97706;
+$danger:        #DC2626;
+$white:         #FFFFFF;
+
+$font-display: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+$font-body:    'Inter', 'DM Sans', sans-serif;
+
+$shadow-sm: 0 1px 4px rgba(124,58,237,0.07);
+$shadow-md: 0 4px 16px rgba(124,58,237,0.12);
+$shadow-lg: 0 8px 32px rgba(124,58,237,0.18);
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.policy-app {
+  font-family: $font-body;
+  background: $surface;
+  min-height: 100vh;
+  color: $text;
+
+  .policy-header {
+    background: linear-gradient(135deg, $primary 0%, #3B0764 100%);
+    color: $white;
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .header-title {
+      h1 {
+        font-family: $font-display;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      p { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+    }
+
+    .risk-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(196,181,253,0.3);
+      padding: 10px 18px;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+
+      .badge-label { font-size: 0.7rem; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.07em; }
+      .badge-score { font-family: $font-display; font-size: 1.4rem; font-weight: 700; color: $accent-soft; }
+      .badge-grade { font-size: 0.78rem; font-weight: 700; color: $accent-soft; margin-left: 2px; }
+      .loading-pulse { width: 44px; height: 8px; background: rgba(255,255,255,0.15); border-radius: 4px; animation: pulse 1.5s ease-in-out infinite; }
+    }
+  }
+
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(124,58,237,0.08);
+    border-bottom: 1px solid rgba(124,58,237,0.08);
+
+    .summary-item {
+      background: $white;
+      padding: 18px 28px;
+
+      .label {
+        font-size: 0.7rem;
+        color: $text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 5px;
+      }
+      .value {
+        font-family: $font-display;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: $primary;
+      }
+      .sub { font-size: 0.72rem; color: $text-muted; margin-top: 2px; }
+    }
+  }
+
+  .policies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+    padding: 28px 36px;
+  }
+
+  .policy-card {
+    background: $white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: $shadow-sm;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &:hover { transform: translateY(-2px); box-shadow: $shadow-md; border-color: $accent-light; }
+    &.selected { border-color: $accent; box-shadow: 0 0 0 3px rgba(124,58,237,0.12); }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 20px 22px 14px;
+
+      .type-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        .icon { font-size: 1.9rem; }
+        .type-text {
+          .type { font-weight: 700; font-size: 0.92rem; color: $text; }
+          .plan { font-size: 0.76rem; color: $text-muted; margin-top: 2px; }
+        }
+      }
+
+      .status-chip {
+        padding: 4px 11px;
+        border-radius: 20px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        &.active { background: #D1FAE5; color: $success; }
+        &.due    { background: #FEF3C7; color: $warning; }
+        &.overdue { background: #FEE2E2; color: $danger; }
+      }
+    }
+
+    .card-body {
+      padding: 0 22px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+
+      .detail {
+        .detail-label { font-size: 0.68rem; color: $text-muted; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 3px; }
+        .detail-value { font-size: 0.9rem; font-weight: 500; color: $text; }
+        &.highlight .detail-value { font-family: $font-display; font-size: 1.05rem; font-weight: 700; color: $primary; }
+      }
+    }
+
+    .card-footer {
+      border-top: 1px solid $surface-2;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: $surface;
+
+      .policy-id { font-size: 0.72rem; color: $text-muted; font-family: monospace; }
+
+      .pay-btn {
+        background: $accent;
+        color: $white;
+        border: none;
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: $font-body;
+        transition: all 0.15s;
+        letter-spacing: 0.01em;
+
+        &:hover { background: $accent-hover; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(124,58,237,0.3); }
+        &.due-highlight { background: $warning; }
+      }
+    }
+  }
+
+  .analytics-section {
+    padding: 0 36px 40px;
+
+    .section-title {
+      font-family: $font-display;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: $text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .analytics-card {
+      background: $white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: $shadow-sm;
+      border: 1px solid rgba(124,58,237,0.07);
+
+      h3 {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: $text-muted;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+
+      .breakdown-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+
+        .breakdown-label { font-size: 0.84rem; font-weight: 500; min-width: 68px; }
+        .breakdown-bar-wrap { flex: 1; margin: 0 12px; height: 6px; background: $surface-2; border-radius: 3px; }
+        .breakdown-bar { height: 100%; background: linear-gradient(90deg, $accent, #A855F7); border-radius: 3px; transition: width 0.8s ease; }
+        .breakdown-amount { font-size: 0.84rem; font-weight: 700; color: $text; min-width: 52px; text-align: right; }
+      }
+
+      .trend-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 80px;
+
+        .trend-bar-wrap {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 5px;
+          height: 100%;
+          justify-content: flex-end;
+
+          .trend-bar {
+            width: 100%;
+            background: $accent-light;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.6s ease;
+            &.current { background: linear-gradient(180deg, $accent, #A855F7); }
+          }
+          .trend-label { font-size: 0.65rem; color: $text-muted; font-weight: 500; }
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50%       { opacity: 0.85; }
+}
+
+@media (max-width: 768px) {
+  .policy-app {
+    .policy-header { padding: 20px; flex-direction: column; gap: 14px; align-items: flex-start; }
+    .summary-bar { grid-template-columns: repeat(2, 1fr); }
+    .policies-grid { padding: 16px; grid-template-columns: 1fr; }
+    .analytics-section { padding: 0 16px 24px; .analytics-grid { grid-template-columns: 1fr; } }
+  }
+}

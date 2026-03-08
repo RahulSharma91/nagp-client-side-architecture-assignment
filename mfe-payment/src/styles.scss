@@ -1,0 +1,285 @@
+// NAGP Insure — Acko Theme — Payment MFE
+$primary:       #1A0533;
+$accent:        #7C3AED;
+$accent-hover:  #6D28D9;
+$accent-light:  #EDE9FE;
+$accent-soft:   #C4B5FD;
+$surface:       #F8F7FF;
+$surface-2:     #F3F0FF;
+$text:          #1A0533;
+$text-muted:    #6B7280;
+$success:       #059669;
+$warning:       #D97706;
+$danger:        #DC2626;
+$white:         #FFFFFF;
+
+$font-display: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+$font-body:    'Inter', 'DM Sans', sans-serif;
+
+$shadow-sm: 0 1px 4px rgba(124,58,237,0.07);
+$shadow-md: 0 4px 16px rgba(124,58,237,0.12);
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.payment-app {
+  font-family: $font-body;
+  background: $surface;
+  min-height: 100vh;
+  color: $text;
+
+  .payment-header {
+    background: linear-gradient(135deg, $primary 0%, #3B0764 100%);
+    color: $white;
+    padding: 28px 36px;
+
+    .header-title {
+      h1 { font-family: $font-display; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+      p  { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+    }
+  }
+
+  .payment-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    padding: 28px 36px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      padding: 16px;
+    }
+  }
+
+  .payment-form-section {
+
+    .selected-policy-banner {
+      background: $white;
+      border: 1.5px solid $accent-light;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      .policy-icon { font-size: 2rem; }
+      .policy-info {
+        flex: 1;
+        .policy-type { font-weight: 700; font-size: 0.92rem; }
+        .policy-id { font-size: 0.72rem; color: $text-muted; font-family: monospace; margin-top: 2px; }
+      }
+      .policy-amount {
+        text-align: right;
+        .amount { font-family: $font-display; font-size: 1.4rem; font-weight: 700; color: $accent; }
+        .freq { font-size: 0.72rem; color: $text-muted; }
+      }
+    }
+
+    .no-policy-state {
+      background: $white;
+      border-radius: 14px;
+      padding: 44px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 1.5px dashed $accent-light;
+      .icon { font-size: 2.8rem; margin-bottom: 12px; opacity: 0.35; }
+      p { color: $text-muted; font-size: 0.9rem; line-height: 1.5; }
+    }
+
+    .form-card {
+      background: $white;
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: $shadow-sm;
+      border: 1px solid rgba(124,58,237,0.07);
+
+      h2 {
+        font-family: $font-display;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 22px;
+        color: $text;
+      }
+
+      .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+      .form-group {
+        margin-bottom: 16px;
+
+        label {
+          display: block;
+          font-size: 0.72rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: $text-muted;
+          margin-bottom: 6px;
+        }
+
+        input, select {
+          width: 100%;
+          padding: 11px 14px;
+          border: 1.5px solid rgba(124,58,237,0.15);
+          border-radius: 10px;
+          font-size: 0.9rem;
+          font-family: $font-body;
+          color: $text;
+          background: $surface;
+          transition: border-color 0.2s, box-shadow 0.2s;
+          outline: none;
+
+          &:focus {
+            border-color: $accent;
+            background: $white;
+            box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+          }
+          &.error { border-color: $danger; }
+        }
+
+        .error-msg { font-size: 0.72rem; color: $danger; margin-top: 4px; }
+        .card-icons { display: flex; gap: 6px; margin-top: 8px; span { font-size: 1.15rem; } }
+      }
+
+      .card-number-wrapper {
+        position: relative;
+        input { padding-right: 48px; letter-spacing: 0.08em; }
+        .card-type { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 1.15rem; }
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, $accent, #A855F7);
+        color: $white;
+        border: none;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        font-family: $font-body;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        letter-spacing: 0.01em;
+
+        &:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 6px 20px rgba(124,58,237,0.35);
+        }
+        &:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+      }
+
+      .security-note {
+        text-align: center;
+        font-size: 0.72rem;
+        color: $text-muted;
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+    }
+  }
+
+  .payment-sidebar {
+    .history-card {
+      background: $white;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: $shadow-sm;
+      border: 1px solid rgba(124,58,237,0.07);
+      position: sticky;
+      top: 24px;
+
+      h2 {
+        font-family: $font-display;
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+        color: $text;
+      }
+
+      .payment-record {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 11px 0;
+        border-bottom: 1px solid $surface-2;
+        &:last-child { border-bottom: none; }
+
+        .record-icon {
+          width: 34px; height: 34px;
+          border-radius: 50%;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 0.88rem;
+          flex-shrink: 0;
+          &.success { background: #D1FAE5; }
+          &.pending { background: #FEF3C7; }
+        }
+
+        .record-info {
+          flex: 1;
+          .record-type { font-size: 0.84rem; font-weight: 600; }
+          .record-date { font-size: 0.7rem; color: $text-muted; margin-top: 1px; }
+        }
+
+        .record-amount { font-weight: 700; font-size: 0.88rem; color: $text; }
+      }
+
+      .empty-history {
+        text-align: center;
+        padding: 24px 0;
+        color: $text-muted;
+        font-size: 0.86rem;
+      }
+    }
+  }
+
+  .success-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,5,51,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+    backdrop-filter: blur(4px);
+
+    .success-modal {
+      background: $white;
+      border-radius: 22px;
+      padding: 44px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      animation: slideUp 0.3s ease;
+
+      .success-icon { font-size: 3.6rem; margin-bottom: 14px; }
+      h2 { font-family: $font-display; font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; color: $text; }
+      p { color: $text-muted; margin-bottom: 20px; font-size: 0.9rem; }
+      .success-amount { font-family: $font-display; font-size: 2.4rem; font-weight: 700; color: $success; margin-bottom: 20px; }
+
+      .close-btn {
+        background: linear-gradient(135deg, $accent, #A855F7);
+        color: $white;
+        border: none;
+        padding: 13px 36px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: $font-body;
+        transition: all 0.2s;
+        &:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(124,58,237,0.35); }
+      }
+    }
+  }
+}
+
+@keyframes fadeIn  { from { opacity: 0; }                        to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
